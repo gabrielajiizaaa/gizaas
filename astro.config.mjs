@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://gizaas.com',
+  site: 'https://gizaas.pages.dev',
   output: 'static',
   // CSS dentro del HTML: una descarga menos en celular.
   build: { inlineStylesheets: 'always' },
