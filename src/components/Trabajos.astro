@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import radios from '../assets/proyectos/catalogo-radios.png';
+import aserva from '../assets/proyectos/aserva-1.png';
+import arjen from '../assets/proyectos/arjen.png';
+
+// Para agregar otro: importa su captura arriba y copia un bloque.
+// "enlace" es opcional: sin él, solo se muestra la captura.
+const trabajos: {
+  nombre: string;
+  texto: string;
+  captura: ImageMetadata;
+  enlace?: string;
+}[] = [
+  {
+    nombre: 'Belfone',
+    texto: 'Catálogo de radios de comunicación, con filtros y fichas técnicas.',
+    captura: radios,
+  },
+  {
+    nombre: 'Aserva',
+    texto: 'Página de una empresa de tecnología, con sus servicios y productos.',
+    captura: aserva,
+  },
+  {
+    nombre: 'Arjen',
+    texto: 'Sistema interno para llevar la facturación y la contabilidad.',
+    captura: arjen,
+  },
+];
+---
+
+<section class="bg-fondo-alt pb-20 md:pb-32">
+  <div class="contenedor">
+    <h2>Otros trabajos</h2>
+    <ul class="mt-10 grid gap-12 md:mt-14 md:grid-cols-3 md:gap-8">
+      {
+        trabajos.map((trabajo, i) => (
+          <li class="trabajo" style={`--i: ${i}`} data-ver>
+            <div class="marco">
+              <Image
+                src={trabajo.captura}
+                alt={`Captura del trabajo para ${trabajo.nombre}`}
+                widths={[400, 700, 1100]}
+                sizes="(min-width: 1152px) 350px, (min-width: 768px) 30vw, 92vw"
+                class="captura"
+              />
+            </div>
+            <h3 class="mt-5 text-2xl">{trabajo.nombre}</h3>
+            <p class="mt-2 text-suave">{trabajo.texto}</p>
+            {trabajo.enlace && (
+              <a
+                href={trabajo.enlace}
+                target="_blank"
+                rel="noopener"
+                class="enlace"
+              >
+                Ver la página de {trabajo.nombre}
+                <span class="sr-only"> (abre otra pestaña)</span>
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .marco {
+    overflow: hidden;
+    border: 1px solid var(--color-linea);
+    border-radius: 0.75rem;
+  }
+
+  .captura {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 500ms ease-out;
+  }
+
+  /* Cada captura se descubre de arriba hacia abajo al llegar a ella. */
+  :global(.animar) .marco {
+    clip-path: inset(0 0 100% 0 round 0.75rem);
+  }
+
+  :global(.animar) .captura {
+    transform: scale(1.15);
+  }
+
+  :global(.animar) .visto .marco {
+    clip-path: inset(0 round 0.75rem);
+    transition: clip-path 800ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--espera, 0ms);
+  }
+
+  :global(.animar) .visto .captura {
+    transform: none;
+    transition: transform 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--espera, 0ms);
+  }
+
+  /* En fila entran una tras otra. */
+  @media (min-width: 768px) {
+    .trabajo {
+      --espera: calc(var(--i) * 180ms);
+    }
+  }
+
+  /* Al pasar el mouse, la captura se acerca un poco. */
+  @media (hover: hover) {
+    .trabajo.visto:hover .captura {
+      transform: scale(1.05);
+      transition: transform 500ms ease-out;
+    }
+  }
+</style>

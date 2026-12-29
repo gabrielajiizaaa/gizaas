@@ -1,0 +1,10 @@
+{
+  // Debe coincidir con el nombre del proyecto en Cloudflare.
+  "name": "gizaaas",
+  "compatibility_date": "2026-12-17",
+  // La página es estática: solo se suben los archivos ya construidos.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
