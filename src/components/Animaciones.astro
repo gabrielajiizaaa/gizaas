@@ -1,0 +1,20 @@
+{/* Corre antes de pintar la página. Sin JavaScript, o con las animaciones apagadas en el aparato, todo se ve completo y quieto */}
+    <script is:inline>
+        document.documentElement.classList.add('animar');        
+    </script>
+
+    <script>
+        const observador = new IntersectionObserver(
+            (entradas) => {
+                for (const {target, isIntersecting} of entradas) {
+                    if (!isIntersecting) continue;
+                    target.classList.add('visto');
+                    observador.unobserve(target);
+                }
+            },
+            {rootMargin: '0px 0px -25% 0px'},
+        );
+        document
+            .querySelectorAll('[data-ver]')
+            .forEach((elemento) => observador.observe(elemento));
+    </script>

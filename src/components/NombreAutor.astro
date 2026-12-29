@@ -1,0 +1,17 @@
+---
+import { sitio } from '../config';
+
+interface Props {
+  class?: string;
+}
+
+const { class: clase } = Astro.props;
+---
+
+<a
+  href={sitio.portafolio}
+  target="_blank"
+  rel="noopener"
+  class:list={['text-marca underline underline-offset-4 hover:decoration-2', clase]}
+  >{sitio.autor}<span class="sr-only"> (abre su portafolio en otra pestaña)</span></a
+>

@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-titulo: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-texto: 'Figtree Variable', system-ui, sans-serif;
+
+  /* Del logo: azul #1550c8, tinta #10182b y verde #2e9e4f.
+     El verde va más oscuro en botones para que el texto blanco se lea bien. */
+  --color-marca: #1550c8;
+  --color-accion: #217a3b;
+  --color-accion-fuerte: #185c2c;
+  --color-tinta: #10182b;
+  --color-suave: #4a5570;
+  --color-fondo: #ffffff;
+  --color-fondo-alt: #f2f6fd;
+  --color-linea: #cbd5e8;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Deja libre el espacio de la barra fija al navegar con teclado. */
+    scroll-padding-bottom: 6rem;
+  }
+
+  body {
+    background: var(--color-fondo);
+    color: var(--color-tinta);
+    font-family: var(--font-texto);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 1.4rem + 2.8vw, 4rem);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .contenedor {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .seccion {
+    padding-block: clamp(4.5rem, 3rem + 6vw, 8rem);
+  }
+
+  .boton{
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background: var(--color-accion);
+    padding: 0.75rem 1.5rem;
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    transition: transform 150ms ease-out, background-color 150ms ease-out;
+  }
+  .boton:active{
+    transform: scale(0.96);
+  }
+
+  .boton:hover {
+    background: var(--color-accion-fuerte);
+  }
+
+  .boton.claro {
+    background: #ffffff;
+    color: var(--color-tinta);
+  }
+
+  .boton.claro:hover {
+    background: var(--color-fondo-alt);
+  }
+
+  .enlace {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--color-marca);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .enlace:hover {
+    text-decoration-thickness: 2px;
+  }
+}

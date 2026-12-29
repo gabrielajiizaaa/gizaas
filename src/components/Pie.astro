@@ -1,0 +1,17 @@
+---
+import NombreAutor from './NombreAutor.astro';
+import { sitio } from '../config';
+
+const anio = new Date().getFullYear();
+---
+
+<footer
+  class="contenedor flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-6 text-base"
+>
+  <p>
+    © {anio} {sitio.nombre} · <NombreAutor
+      class="inline-flex min-h-11 items-center"
+    />, Guatemala
+  </p>
+  <a href="/privacidad/" class="enlace">Privacidad</a>
+</footer>

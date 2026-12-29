@@ -1,0 +1,72 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import fuenteTitulo from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import fuenteTexto from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+import Pixel from '../components/Pixel.astro';
+import Animaciones from '../components/Animaciones.astro';
+import Fondo from '../components/Fondo.astro';
+import { sitio } from '../config';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  indexar?: boolean;
+}
+
+const { titulo, descripcion, indexar = true } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagen = new URL('/og.jpg', Astro.site);
+---
+
+<!doctype html>
+<html lang="es-GT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {
+      indexar ? (
+        <link rel="canonical" href={canonica} />
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+
+    <link rel="preload" href={fuenteTitulo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fuenteTexto} as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_GT" />
+    <meta property="og:site_name" content={sitio.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hago la página web de tu negocio, por gizaas" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Animaciones/>
+    <slot name="head" />
+  </head>
+  <body>
+    <Fondo />
+    <Encabezado />
+    <main>
+      <slot />
+    </main>
+    <Pie />
+    <slot name="final" />
+    <Pixel />
+  </body>
+</html>

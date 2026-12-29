@@ -1,0 +1,73 @@
+<script>
+  import { pixelId } from '../config';
+
+  // Sin ID en config.ts no se carga nada de Meta.
+  if (pixelId) iniciar(pixelId);
+
+  interface Fbq {
+    (...datos: unknown[]): void;
+    callMethod?: (...datos: unknown[]) => void;
+    push?: unknown;
+    loaded?: boolean;
+    version?: string;
+    queue?: unknown[][];
+  }
+
+  function leerCampania(): Record<string, string> {
+    const claves = ['utm_source', 'utm_campaign', 'utm_content'];
+    const url = new URLSearchParams(location.search);
+    const nueva: Record<string, string> = {};
+    for (const clave of claves) {
+      const valor = url.get(clave);
+      if (valor) nueva[clave] = valor.slice(0, 100);
+    }
+
+    try {
+      if (Object.keys(nueva).length) {
+        sessionStorage.setItem('campania', JSON.stringify(nueva));
+        return nueva;
+      }
+      return JSON.parse(sessionStorage.getItem('campania') ?? '{}');
+    } catch {
+      return nueva;
+    }
+  }
+
+  function iniciar(id: string) {
+    const ventana = window as unknown as { fbq: Fbq; _fbq: Fbq };
+    const cola: unknown[][] = [];
+
+    // Guarda los eventos mientras termina de cargar el script de Meta.
+    const fbq: Fbq = (...datos) => {
+      if (fbq.callMethod) fbq.callMethod(...datos);
+      else cola.push(datos);
+    };
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = '2.0';
+    fbq.queue = cola;
+    ventana.fbq = fbq;
+    ventana._fbq = fbq;
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.append(script);
+
+    // Sin eventos automáticos: Meta no lee botones ni formularios por su cuenta.
+    fbq('set', 'autoConfig', false, id);
+    fbq('init', id);
+    fbq('track', 'PageView');
+
+    const campania = leerCampania();
+    document.addEventListener('click', (evento) => {
+      const enlace = (evento.target as Element).closest<HTMLElement>(
+        '[data-whatsapp]',
+      );
+      // Solo el botón y la campaña. Nunca el nombre del negocio.
+      if (enlace) {
+        fbq('track', 'Contact', { boton: enlace.dataset.whatsapp, ...campania });
+      }
+    });
+  }
+</script>

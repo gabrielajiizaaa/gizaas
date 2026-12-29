@@ -1,0 +1,64 @@
+---
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import { mensajes } from '../config';
+---
+<section class="pt-8 pb-16 md:pt-12 md:pb-24" data-sin-barra>
+    <div class="contenedor">
+        <h1 class="titulo" data-titulo>
+            Hago la página web de tu <span class="linea"><span class="palabra" data-palabra>negocio</span></span>
+        </h1>
+        <p class="mt-5 max-w-xl text-xl leading-snug text-suave md:mt-7 md:text-2xl">
+            Tus clientes ven qué vendes, dónde estás y a qué hora abres. Y te escriben por WhatsApp.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
+            <BotonWhatsApp mensaje={mensajes.general} origen="hero">
+                Quiero una página web
+            </BotonWhatsApp>
+            <a href="#planes" class="enlace justify-center">Ver planes y precios</a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .titulo{
+        font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.75rem);
+        line-height: 1;
+    }
+
+    .linea{
+        display: block;
+        overflow: clip;
+        margin-bottom: -0.2em;
+        padding-bottom: 0.2em;
+        color: var(--color-marca);
+    }
+
+    .palabra{display: inline-block;}
+</style>
+
+<script>
+    const titulo = document.querySelector<HTMLElement>('[data-titulo]')!;
+    const palabra = titulo.querySelector<HTMLElement>('[data-palabra]')!;
+    const palabras = ['restaurante', 'tienda', 'clínica', 'negocio'];
+    const esperar = (ms:number) => new Promise((listo) => setTimeout(listo, ms));
+
+    async function rotar(){
+        titulo.setAttribute('aria-label', 'Hago la página web de tu negocio');
+
+        for(const siguiente of palabras){
+            await esperar(900);
+            await palabra.animate(
+                {transform: ['none', 'translateY(-120%)']},
+                {duration: 180, easing: 'ease-in', fill:'forwards'},
+            ).finished;
+            palabra.textContent = siguiente;
+            palabra.getAnimations().forEach((animacion) => animacion.cancel());
+            await palabra.animate(
+                {transform: ['translateY(120%)', 'none']},
+                {duration:260, easing:'cubic-bezier(0.2, 0.9, 0.3,1)'},
+            ).finished;
+        }
+    }
+
+    if(document.documentElement.classList.contains('animar')) rotar();
+</script>

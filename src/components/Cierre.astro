@@ -1,0 +1,21 @@
+---
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import { mensajes } from '../config';
+---
+
+<section class="seccion bg-marca text-white" data-sin-barra>
+  <div class="contenedor">
+    <h2 class="max-w-3xl">¿Hacemos la página de tu negocio?</h2>
+    <p class="mt-5 max-w-xl">
+      Escríbeme y platicamos de lo que necesitas.
+    </p>
+    <BotonWhatsApp
+      mensaje={mensajes.general}
+      origen="cierre"
+      estilo="boton claro"
+      class="mt-8 w-full sm:w-auto"
+    >
+      Quiero una página web
+    </BotonWhatsApp>
+  </div>
+</section>

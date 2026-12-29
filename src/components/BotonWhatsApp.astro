@@ -1,0 +1,28 @@
+---
+import { enlaceWhatsApp } from '../lib/whatsapp';
+
+interface Props {
+  mensaje: string;
+  // Identifica el botón en el evento "Contact" del Pixel.
+  origen: string;
+  estilo?: 'boton' | 'boton claro' | 'enlace';
+  class?: string;
+}
+
+const {
+  mensaje,
+  origen,
+  estilo = 'boton',
+  class: clase,
+} = Astro.props;
+---
+
+<a
+  href={enlaceWhatsApp(mensaje)}
+  target="_blank"
+  rel="noopener"
+  data-whatsapp={origen}
+  class:list={[estilo, clase]}
+>
+  <slot />
+</a>

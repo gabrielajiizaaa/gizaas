@@ -1,16 +1,49 @@
 ---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Digesa from '../components/Digesa.astro';
+import Planes from '../components/Planes.astro';
+import Pasos from '../components/Pasos.astro';
+import Autor from '../components/Autor.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Cierre from '../components/Cierre.astro';
+import BarraWhatsApp from '../components/BarraWhatsApp.astro';
+import { planes, sitio, whatsapp } from '../config';
+
+const datos = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: sitio.nombre,
+  description: sitio.descripcion,
+  url: Astro.site,
+  image: new URL('/og.jpg', Astro.site),
+  logo: new URL('/apple-touch-icon.png', Astro.site),
+  telephone: `+${whatsapp}`,
+  priceRange: planes.map((plan) => plan.precio).join(' - '),
+  address: { '@type': 'PostalAddress', addressCountry: 'GT' },
+  areaServed: { '@type': 'Country', name: 'Guatemala' },
+  founder: {
+    '@type': 'Person',
+    name: sitio.autor,
+    jobTitle: 'Desarrollador web y móvil',
+    url: sitio.portafolio,
+  },
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base titulo={sitio.titulo} descripcion={sitio.descripcion}>
+  <script
+    is:inline
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(datos)}
+  />
+  <Hero />
+  <Digesa />
+  <Planes />
+  <Pasos />
+  <Autor />
+  <Preguntas />
+  <Cierre />
+  <BarraWhatsApp slot="final" />
+</Base>

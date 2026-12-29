@@ -1,0 +1,49 @@
+---
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import { mensajes } from '../config';
+---
+
+{/* El espacio evita que la barra tape el pie de página. */}
+<div class="h-20 md:hidden"></div>
+<div class="barra md:hidden" data-barra hidden>
+  <BotonWhatsApp
+    mensaje={mensajes.general}
+    origen="barra"
+    class="w-full"
+  >
+    Escríbeme por WhatsApp
+  </BotonWhatsApp>
+</div>
+
+<style>
+  .barra {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    border-top: 1px solid var(--color-linea);
+    background: #ffffff;
+    padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+  }
+
+  .barra[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const barra = document.querySelector<HTMLElement>('[data-barra]')!;
+
+  // El inicio y el cierre ya tienen su propio botón: ahí la barra se oculta.
+  const visibles = new Set<Element>();
+  const observador = new IntersectionObserver((entradas) => {
+    for (const { target, isIntersecting } of entradas) {
+      if (isIntersecting) visibles.add(target);
+      else visibles.delete(target);
+    }
+    barra.hidden = visibles.size > 0;
+  }, { rootMargin: '-1px' });
+
+  document
+    .querySelectorAll('[data-sin-barra]')
+    .forEach((seccion) => observador.observe(seccion));
+</script>

@@ -1,0 +1,86 @@
+---
+const pasos = [
+  {
+    titulo: 'Me escribes y platicamos',
+    texto: 'Me cuentas qué vendes y qué quieres que tenga tu página.',
+  },
+  {
+    titulo: 'Das el 50% y la construyo',
+    texto: 'Me pasas tus fotos y tu información, y yo me encargo de armarla.',
+  },
+  {
+    titulo: 'La apruebas, pagas el resto y se publica',
+    texto: 'La revisas antes de que alguien más la vea. Sale cuando tú digas.',
+  },
+];
+---
+
+<section class="seccion bg-fondo-alt">
+  <div class="contenedor">
+    <h2>Cómo trabajamos</h2>
+    <ol class="mt-10 md:mt-14">
+      {
+        pasos.map((paso, i) =>(
+          <li class="paso relative grid grid-cols-[3.5rem_1fr] pb-14 last:pb-0 md:grid-cols-[8rem_1fr_1fr] md:gap-x-8 md:pb-20" data-ver>
+            <span
+              aria-hidden="true"
+              class="numero font-titulo text-5xl leading-none font-bold text-marca md:text-7xl"
+            >
+              {i+1}
+            </span>
+            <h3 class="text-2xl md:text-3xl">{paso.titulo}</h3>
+            <p class="col-start-2 mt-3 text-suave md:col-start-3 md:mt-0">
+              {paso.texto}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+</div>
+</section>
+
+<style>
+  .paso:not(:last-child)::before,
+  .paso:not(:last-child)::after{
+    content: '';
+    position: absolute;
+    top: 3.75rem;
+    bottom: 0.75rem;
+    left: 0.8rem;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--color-linea);
+  }
+
+  .paso:not(:last-child)::after{
+    background: var(--color-marca);
+    transform-origin: top;
+  }
+
+  @media (min-width: 768px){
+    .paso:not(:last-child)::before,
+    .paso:not(:last-child)::after{
+      top: 5.5rem;
+      left: 1.2rem;
+    }
+  }
+  
+  :global(.animar) .paso::after{
+    transform: scaleY(0);
+  }
+
+  :global(.animar) .paso.visto::after{
+    transform: none;
+    transition: transform 700ms ease-out 200ms;
+  }
+
+  :global(.animar) .paso.visto .numero{
+    animation: saltar 350ms ease-out;
+  }
+
+  @keyframes saltar{
+    50%{
+      transform: scale(1.18);
+    }
+  }
+</style>

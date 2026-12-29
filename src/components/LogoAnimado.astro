@@ -1,0 +1,109 @@
+<svg viewBox="-93 -10 1095 282" aria-hidden="true" class="logo h-8 w-auto md:h-11">
+  <path
+    class="g"
+    fill="#2E9E4F"
+    d="M172.8 38.9 A95 95 0 0 0 17.7 147.5 L52.5 182.3 A95 95 0 0 0 150 180.8 L172 180.8 L172 132.4 L150 132.4 A50 64 0 1 1 148.4 68.1 Z"
+  />
+  <path
+    class="flecha"
+    fill="#2E9E4F"
+    d="M96 100 L150 100 L195 58 L195 232 L215 232 L172.5 272 L130 232 L150 232 L150 128 L124 128 Z"
+  />
+  <path class="izquierda" fill="#1550C8" d="M-93 100L-13 -10L36.6 9.8L-29 100L36.6 190.2L-13 210Z" />
+  <path class="derecha" fill="#1550C8" d="M336.6 100L256.6 -10L207 9.8L272.6 100L207 190.2L256.6 210Z" />
+  <g fill="#10182B" transform="translate(176 5) scale(1.95)">
+    <path
+      class="letra"
+      style="--i: 0; --x: 0px"
+      fill-rule="evenodd"
+      d="M96 0H122V100H96Z"
+    />
+    <path
+      class="letra"
+      style="--i: 1; --x: 1px"
+      fill-rule="evenodd"
+      d="M132 0H192V22L162 78H192V100H132V78L162 22H132Z"
+    />
+    <path
+      class="letra"
+      style="--i: 2; --x: -1px"
+      fill-rule="evenodd"
+      d="M202 100L228 0H248L274 100H250L247 88H229L226 100ZM238 54L242.2 70H233.8Z"
+    />
+    <path
+      class="letra"
+      style="--i: 3; --x: -7px"
+      fill-rule="evenodd"
+      d="M282 100L308 0H328L354 100H330L327 88H309L306 100ZM318 54L322.2 70H313.8Z"
+    />
+    <path
+      class="letra"
+      style="--i: 4; --x: -9px"
+      fill-rule="evenodd"
+      d="M378 0H424L412 20H390V40H410L424 54V86L410 100H364L376 80H398V60H378L364 46V14Z"
+    />
+  </g>
+</svg>
+
+<style>
+    .letra{
+        transform: translateX(var(--x));
+    }
+    
+    :global(.animar) .izquierda{
+        animation: abrir-izquierda 600ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+    }
+
+    :global(.animar) .derecha {
+        animation: abrir-derecha 600ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+    }
+
+    :global(.animar) .g{
+        transform-box: fill-box;
+        transform-origin:center;
+        animation: crecer 400ms ease-out 200ms backwards;
+    }
+
+    :global(.animar) .flecha{
+        animation: bajar 450ms ease-out 450ms backwards;
+    }
+
+    :global(.animar) .letra{
+        animation: letra 350ms ease-out calc(550ms + var(--i) * 60ms) backwards;
+    }
+
+    @keyframes abrir-izquierda{
+        from{
+            transform: translateX(110px);
+        }
+    }
+
+    @keyframes abrir-derecha {
+        from{
+            transform: translateX(-110px);
+        }
+    }
+
+    @keyframes crecer{
+        from{
+            opacity:0;
+            transform: scale(0.6);
+        }
+    }
+
+    @keyframes bajar{
+        from{
+            clip-path: inset(0 0 100% 0);
+        }
+        to{
+            clip-path: inset(0);
+        }
+    }
+
+    @keyframes letra {
+        from{
+            opacity: 0;
+            transform: translateX(calc(var(--x) - 14px));
+        }
+    }
+</style>

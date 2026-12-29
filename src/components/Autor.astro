@@ -1,0 +1,24 @@
+---
+import NombreAutor from './NombreAutor.astro';
+import { sitio } from '../config';
+---
+
+<section class="seccion">
+  <div class="contenedor grid gap-6 md:grid-cols-[1fr_2fr] md:gap-12">
+    <h2>Quién la hace</h2>
+    <div>
+      <p class="font-titulo text-2xl leading-snug font-medium md:text-4xl">
+        Soy <NombreAutor />, desarrollador web y móvil en Guatemala. No soy una
+        agencia: hablas conmigo, y yo mismo diseño y construyo tu página.
+      </p>
+      <a
+        href={sitio.portafolio}
+        target="_blank"
+        rel="noopener"
+        class="enlace mt-6 text-base"
+      >
+        Ver mi portafolio<span class="sr-only"> (abre otra pestaña)</span>
+      </a>
+    </div>
+  </div>
+</section>

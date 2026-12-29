@@ -1,0 +1,69 @@
+---
+// Los signos < > de tu logo. x, y: posición. ancho: tamaño.
+// dx, dy, giro: cuánto se mueve. segundos: lo que tarda en ir.
+const figuras = [
+  { signo: '<', color: 'azul', x: '-3%', y: '52%', ancho: '15rem', dx: '9vw', dy: '-16vh', giro: '10deg', segundos: 13 },
+  { signo: '>', color: 'azul', x: '76%', y: '6%', ancho: '17rem', dx: '-9vw', dy: '15vh', giro: '-10deg', segundos: 15 },
+  { signo: '>', color: 'verde', x: '55%', y: '66%', ancho: '10rem', dx: '10vw', dy: '-14vh', giro: '14deg', segundos: 11 },
+  { signo: '<', color: 'verde', x: '32%', y: '3%', ancho: '6rem', dx: '-8vw', dy: '14vh', giro: '-14deg', segundos: 10 },
+  { signo: '<', color: 'azul', x: '88%', y: '70%', ancho: '7rem', dx: '-7vw', dy: '-15vh', giro: '16deg', segundos: 12 },
+];
+---
+
+<div class="fondo" aria-hidden="true">
+    {
+        figuras.map((f) => (
+            <svg
+                viewBox="0 0 130 220"
+                class:list={['figura', f.color]}
+                style={`left:${f.x}; top:${f.y}; --ancho:${f.ancho}; --dx:${f.dx}; --dy:${f.dy}; --giro:${f.giro}; --t:${f.segundos}s`}
+            >
+                <path
+                d={
+                    f.signo === '<'
+                    ? 'M0 110L80 0L129.6 19.8L64 110L129.6 200.2L80 220Z'
+                    : 'M129.6 110L49.6 0L0 19.8L65.6 110L0 200.2L49.6 220Z'
+                }
+                />
+            </svg>
+        ))
+    }
+</div>
+
+<style>
+    .fondo{
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+    }
+    .figura{
+        position: absolute;
+        width: calc(var(--ancho)*0.6);
+        height: auto;
+    }
+    .azul{
+        fill: #e6eefc;
+    }
+    .verde{
+        fill: #e4f4e8;
+    }
+
+    @media (min-width: 768px){
+        .figura{
+            width: var(--ancho);
+        }
+    }
+    :global(.animar) .figura{
+        animation: flotar var(--t) ease-in-out infinite alternate;
+    }
+    :global(.quieto) .figura{
+        animation-play-state: paused;
+    }
+    @keyframes flotar{
+        to{
+            transform: translate(var(--dx), var(--dy)) rotate(var(--giro));
+        }
+    }
+</style>

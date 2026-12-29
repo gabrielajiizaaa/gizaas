@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import NombreAutor from '../components/NombreAutor.astro';
+import { pixelId, sitio } from '../config';
+---
+
+<Base
+  titulo="Privacidad | gizaas"
+  descripcion="Qué datos usa la página de gizaas, para qué sirve el Pixel de Meta y cómo evitarlo."
+>
+  <article class="texto contenedor pt-6 pb-20 md:pt-10">
+    <h1>Privacidad</h1>
+    <p>
+      Esta página es de {sitio.nombre}, el negocio de <NombreAutor /> en Guatemala.
+      Aquí te explico qué datos se usan y para qué.
+    </p>
+
+    <h2>El Pixel de Meta</h2>
+    <p>
+      {
+        pixelId
+          ? 'Uso el Pixel de Meta, la empresa de Facebook e Instagram, para saber si mis anuncios funcionan.'
+          : 'En este momento el Pixel de Meta no está activo. Cuando lo active, servirá para saber si mis anuncios en Facebook e Instagram funcionan.'
+      }
+      Con él, Meta recibe:
+    </p>
+    <ul>
+      <li>Que alguien visitó la página.</li>
+      <li>Qué botón de WhatsApp tocó.</li>
+      <li>De qué anuncio llegó.</li>
+      <li>
+        Datos técnicos, como la dirección de internet, el tipo de aparato y las
+        cookies de Meta.
+      </li>
+    </ul>
+    <p>
+      Meta puede relacionar esos datos con tu cuenta y usarlos para mostrarte
+      anuncios. Puedes cambiarlo en las <a
+        href="https://www.facebook.com/adpreferences"
+        target="_blank"
+        rel="noopener">preferencias de anuncios de Facebook</a
+      > o bloquear las cookies en tu navegador. La página funciona igual.
+    </p>
+
+    <h2>Si me escribes</h2>
+    <p>
+      Uso tu número y lo que me cuentes para responderte y cotizar tu página. La
+      conversación pasa por WhatsApp, que tiene sus propias reglas de
+      privacidad.
+    </p>
+
+    <h2>¿Tienes dudas?</h2>
+    <BotonWhatsApp
+      mensaje="Hola Gabriel, tengo una duda sobre la privacidad de tu página."
+      origen="privacidad"
+      estilo="enlace"
+    >
+      Escríbeme por WhatsApp
+    </BotonWhatsApp>
+  </article>
+</Base>
+
+<style>
+  .texto > * {
+    max-width: 42rem;
+  }
+
+  .texto p,
+  .texto ul {
+    margin-top: 1rem;
+  }
+
+  .texto h2 {
+    margin-top: 3rem;
+    font-size: 1.75rem;
+  }
+
+  .texto ul {
+    display: grid;
+    gap: 0.5rem;
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
+  .texto p a {
+    color: var(--color-marca);
+    text-decoration: underline;
+  }
+</style>

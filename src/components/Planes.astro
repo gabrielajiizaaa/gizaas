@@ -1,0 +1,79 @@
+---
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import {mensajes, planes } from '../config';
+---
+
+<section class="seccion" id="planes">
+  <div class="contenedor">
+    <h2>Planes</h2>
+
+    <div class="mt-10 grid border-t-2 border-tinta md:mt-14 md:grid-cols-2">
+      {
+        planes.map((plan) => (
+          <article class="plan flex flex-col py-10">
+            <h3 class="text-2xl">{plan.nombre}</h3>
+            <p class="mt-3 font-titulo text-6xl leading-none font-bold tracking-tight text-marca md:text-7xl">
+              {plan.precio}
+            </p>
+            <p class="mt-3 text-base">
+              Más {plan.cuota} al año, desde el segundo año
+            </p>
+            <p class="mt-6 text-suave">{plan.resumen}</p>
+
+            <ul class="mt-6 mb-8 grid gap-2" data-ver>
+              {plan.incluye.map((punto, i) => (
+                <li class="flex gap-3" style={`--i: ${i}`}>
+                  <svg viewBox="0 0 20 20" aria-hidden="true" class="mt-1.5 size-4 flex-none text-accion">
+                    <path class="cheque" pathLength="1" d="M3 10.5 8 15.5 17 5" fill="none" stroke="currentColor" stroke-width="3"/>
+                  </svg>
+                  {punto}
+                </li>
+              ))}
+            </ul>
+            <BotonWhatsApp
+              mensaje={mensajes.plan(plan.nombre)}
+              origen={`plan-${plan.id}`}
+              class="mt-auto"
+            >
+              {plan.boton}
+            </BotonWhatsApp>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="border-t border-linea pt-6">
+      <BotonWhatsApp mensaje={mensajes.cotizar} origen="cotizar" estilo="enlace">
+        ¿Necesitas catálogo, pedidos o algo más? Te lo cotizo
+      </BotonWhatsApp>
+    </div>
+  </div>
+</section>
+
+<style>
+  .plan + .plan {
+    border-top: 1px solid var(--color-linea);
+  }
+
+  @media (min-width: 768px) {
+    .plan:first-child {
+      padding-right: 3rem;
+    }
+
+    .plan + .plan {
+      border-top: 0;
+      border-left: 1px solid var(--color-linea);
+      padding-left: 3rem;
+    }
+  }
+
+  :global(.animar) .cheque{
+    stroke-dasharray: 1.1;
+    stroke-dashoffset: 1.1;
+  }
+
+  :global(.animar) .visto .cheque{
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 350ms ease-out calc(var(--i) * 180ms);
+  }
+</style>

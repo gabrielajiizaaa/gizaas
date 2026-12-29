@@ -1,0 +1,86 @@
+---
+import{
+  costoCambios,
+  costoDominio,
+  cuotaIncluye,
+  planes,
+  tiempoEntrega,
+} from '../config';
+
+const [landing, panel] = planes;
+
+const preguntas = [
+  {
+    pregunta: '¿Cuánto tarda?',
+    respuesta: `${tiempoEntrega}`,
+  },
+  {
+    pregunta: '¿Qué pago cada año?',
+    respuesta: `Desde el segundo año pagas una cuota: ${landing.cuota} por la Landing o ${panel.cuota} por la página con panel. ${cuotaIncluye}`,
+  },
+  {
+    pregunta: '¿Puedo tener mi propio dominio?',
+    respuesta: `Sí. El dominio es la dirección de tu página, por ejemplo tunegocio.com. ${costoDominio}`,
+  },
+  {
+    pregunta: '¿Qué necesito darte para empezar?',
+    respuesta:
+      'El nombre de tu negocio, tu logo si ya tienes, fotos, lo que vendes con sus precios, tu ubicación y tus horarios. Si te falta algo, lo vemos por WhatsApp.',
+  },
+  {
+    pregunta: '¿Puedo cambiar cosas después?',
+    respuesta: `Sí. Si tu plan incluye panel, cambias textos, precios y fotos por tu cuenta. Si no, me escribes y yo hago el cambio. ${costoCambios}`,
+  },
+];
+---
+
+<section class="seccion border-t border-linea">
+  <div class="contenedor grid gap-8 md:grid-cols-[1fr_2fr] md:gap-12">
+    <h2>Preguntas frecuentes</h2>
+    <div class="border-b border-linea">
+      {
+        preguntas.map(({ pregunta, respuesta }) => (
+          <details class="border-t border-linea">
+            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-xl font-semibold">
+              {pregunta}
+              <svg viewBox="0 0 20 20" aria-hidden="true" class="size-5 flex-none text-marca">
+                <path d="M2 10h16" stroke="currentColor" stroke-width="2.5" />
+                <path class="vertical" d="M10 2v16" stroke="currentColor" stroke-width="2.5" />
+              </svg>
+            </summary>
+            <p class="max-w-2xl pr-8 pb-6 text-suave">{respuesta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  summary::-webkit-details-marker{
+    display: none;
+  }
+
+  .vertical{
+    transform-origin: center;
+    transition: transform 250ms ease-out;
+  }
+
+  details[open] .vertical{
+    transform: scaleY(0);
+  }
+
+  details{
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content{
+    block-size: 0;
+    overflow:clip;
+    transition: block-size 250ms ease-out, content-visibility 250ms allow-discrete;
+  }
+
+  details[open]::details-content{
+    block-size: auto;
+  }
+</style>
