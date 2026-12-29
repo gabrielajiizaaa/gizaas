@@ -7,7 +7,7 @@ import{
   tiempoEntrega,
 } from '../config';
 
-const [landing, panel] = planes;
+const [landing, panel, catalogo] = planes;
 
 const preguntas = [
   {
@@ -16,7 +16,7 @@ const preguntas = [
   },
   {
     pregunta: '¿Qué pago cada año?',
-    respuesta: `Desde el segundo año pagas una cuota: ${landing.cuota} por la Landing o ${panel.cuota} por la página con panel. ${cuotaIncluye}`,
+    respuesta: `Desde el segundo año pagas una cuota: ${landing.cuota} por la Landing, ${panel.cuota} por la página con panel o ${catalogo.cuota} por el catálogo. ${cuotaIncluye} El dominio .com se paga aparte: Q250 al año, desde el primer año.`,
   },
   {
     pregunta: '¿Puedo tener mi propio dominio?',
@@ -29,7 +29,7 @@ const preguntas = [
   },
   {
     pregunta: '¿Puedo cambiar cosas después?',
-    respuesta: `Sí. Si tu plan incluye panel, cambias textos, precios y fotos por tu cuenta. Si no, me escribes y yo hago el cambio. ${costoCambios}`,
+    respuesta: `Sí. ${costoCambios}`,
   },
 ];
 ---
